@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique Colombiana - Moda con Estilo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primario: #8B4513;
+            --color-secundario: #D2691E;
+            --color-terciario: #F4A460;
+            --color-fondo: #FFF8DC;
+            --color-texto: #3E2723;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            transition: background-color 0.5s ease;
+        }
+
+        header {
+            background-color: var(--color-primario);
+            color: white;
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        nav li {
+            margin: 0 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: var(--color-secundario);
+        }
+
+        section {
+            padding: 8rem 2rem 4rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1, h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-top: 2rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            border-bottom: 3px solid;
+            padding-bottom: 0.5rem;
+            width: 80%;
+        }
+
+        .contenedor-productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            width: 90%;
+            max-width: 1200px;
+            margin-top: 2rem;
+        }
+
+        .producto {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .producto:hover {
+            transform: translateY(-10px);
+        }
+
+        .producto img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .producto-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .producto h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .producto p {
+            margin-bottom: 1rem;
+            color: #555;
+            flex-grow: 1;
+        }
+
+        .precio {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: auto;
+        }
+
+        footer {
+            background-color: var(--color-primario);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .redes-sociales {
+            margin: 1rem 0;
+        }
+
+        .redes-sociales a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .redes-sociales a:hover {
+            color: var(--color-terciario);
+        }
+
+        /* Colores para cada sección */
+        #inicio {
+            background-color: #FFF8DC;
+        }
+
+        #inicio h1 {
+            color: var(--color-primario);
+        }
+
+        #mujeres {
+            background-color: #FFE4E1;
+        }
+
+        #mujeres h2 {
+            color: #C71585;
+            border-color: #C71585;
+        }
+
+        #mujeres .precio {
+            color: #C71585;
+        }
+
+        #hombres {
+            background-color: #E6E6FA;
+        }
+
+        #hombres h2 {
+            color: #4B0082;
+            border-color: #4B0082;
+        }
+
+        #hombres .precio {
+            color: #4B0082;
+        }
+
+        #accesorios {
+            background-color: #F0FFF0;
+        }
+
+        #accesorios h2 {
+            color: #228B22;
+            border-color: #228B22;
+        }
+
+        #accesorios .precio {
+            color: #228B22;
+        }
+
+        #ninos {
+            background-color: #FFFACD;
+        }
+
+        #ninos h2 {
+            color: #FF8C00;
+            border-color: #FF8C00;
+        }
+
+        #ninos .precio {
+            color: #FF8C00;
+        }
+
+        #contacto {
+            background-color: #F5F5F5;
+        }
+
+        #contacto h2 {
+            color: var(--color-primario);
+            border-color: var(--color-primario);
+        }
+
+        .info-contacto {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            width: 90%;
+            max-width: 1000px;
+            margin-top: 2rem;
+        }
+
+        .info-item {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .info-item i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--color-primario);
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-tshirt"></i>
+            <span>Boutique Colombiana</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#mujeres">Mujeres</a></li>
+                <li><a href="#hombres">Hombres</a></li>
+                <li><a href="#ninos">Niños</a></li>
+                <li><a href="#accesorios">Accesorios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio">
+        <h1>Boutique Colombiana</h1>
+        <p>Moda con estilo y tradición colombiana</p>
+        <div class="contenedor-productos">
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1485231183945-fffde7cb39a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Moda colombiana">
+                <div class="producto-info">
+                    <h3>Colección Especial</h3>
+                    <p>Descubre nuestra exclusiva colección inspirada en la rica cultura colombiana.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mujeres">
+        <h2>Moda para Mujer</h2>
+        <div class="contenedor-productos">
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Vestido floral">
+                <div class="producto-info">
+                    <h3>Vestido Floral</h3>
+                    <p>Elegante vestido con estampado floral, perfecto para cualquier ocasión.</p>
+                    <p class="precio">$89.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Blusa de encaje">
+                <div class="producto-info">
+                    <h3>Blusa de Encaje</h3>
+                    <p>Fina blusa con detalles en encaje, ideal para looks sofisticados.</p>
+                    <p class="precio">$65.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1583496661160-fb5886a13d77?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Falda midi">
+                <div class="producto-info">
+                    <h3>Falda Midi</h3>
+                    <p>Falda versátil de corte midi, disponible en varios colores.</p>
+                    <p class="precio">$72.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1582418702059-97ebafb35d09?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Jeans de diseño">
+                <div class="producto-info">
+                    <h3>Jeans de Diseño</h3>
+                    <p>Jeans con corte moderno y detalles únicos, máxima comodidad.</p>
+                    <p class="precio">$95.000 COP</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="hombres">
+        <h2>Moda para Hombre</h2>
+        <div class="contenedor-productos">
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Camisa formal">
+                <div class="producto-info">
+                    <h3>Camisa Formal</h3>
+                    <p>Camisa clásica de algodón, perfecta para ocasiones especiales.</p>
+                    <p class="precio">$78.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1621072156002-e2fccdc0b176?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Polo casual">
+                <div class="producto-info">
+                    <h3>Polo Casual</h3>
+                    <p>Polo de alta calidad, ideal para looks informales pero elegantes.</p>
+                    <p class="precio">$55.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Pantalón de vestir">
+                <div class="producto-info">
+                    <h3>Pantalón de Vestir</h3>
+                    <p>Pantalón clásico con corte moderno, disponible en varios colores.</p>
+                    <p class="precio">$120.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Chaqueta casual">
+                <div class="producto-info">
+                    <h3>Chaqueta Casual</h3>
+                    <p>Chaqueta versátil para completar tus outfits de temporada.</p>
+                    <p class="precio">$145.000 COP</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ninos">
+        <h2>Moda para Niños</h2>
+        <div class="contenedor-productos">
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Conjunto infantil">
+                <div class="producto-info">
+                    <h3>Conjunto Infantil</h3>
+                    <p>Divertido conjunto para niños, cómodo y con diseños coloridos.</p>
+                    <p class="precio">$45.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Vestido niña">
+                <div class="producto-info">
+                    <h3>Vestido para Niña</h3>
+                    <p>Hermoso vestido con detalles especiales para las más pequeñas.</p>
+                    <p class="precio">$52.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1581539250439-c96689b516dd?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Pijama infantil">
+                <div class="producto-info">
+                    <h3>Pijama Infantil</h3>
+                    <p>Pijama suave y cómoda con divertidos estampados.</p>
+                    <p class="precio">$38.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1584302179602-e4819bb92daa?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Abrigo infantil">
+                <div class="producto-info">
+                    <h3>Abrigo Infantil</h3>
+                    <p>Abrigo cálido y elegante para los días fríos.</p>
+                    <p class="precio">$85.000 COP</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="accesorios">
+        <h2>Accesorios</h2>
+        <div class="contenedor-productos">
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Bolso de mano">
+                <div class="producto-info">
+                    <h3>Bolso de Mano</h3>
+                    <p>Elegante bolso de mano, perfecto para complementar tu outfit.</p>
+                    <p class="precio">$75.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1506634572416-48cdfe530110?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Cinturón de cuero">
+                <div class="producto-info">
+                    <h3>Cinturón de Cuero</h3>
+                    <p>Cinturón genuino de cuero, disponible en varios colores.</p>
+                    <p class="precio">$42.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Gafas de sol">
+                <div class="producto-info">
+                    <h3>Gafas de Sol</h3>
+                    <p>Gafas de sol con protección UV y diseño moderno.</p>
+                    <p class="precio">$65.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1601612611385-1e51c6c315e6?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Bufanda de lana">
+                <div class="producto-info">
+                    <h3>Bufanda de Lana</h3>
+                    <p>Suave bufanda de lana, ideal para los días fríos.</p>
+                    <p class="precio">$35.000 COP</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <h2>Contacto</h2>
+        <div class="info-contacto">
+            <div class="info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Dirección</h3>
+                <p>Carrera 15 #88-64<br>Bogotá, Colombia</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-phone"></i>
+                <h3>Teléfono</h3>
+                <p>+57 1 345 6789</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-envelope"></i>
+                <h3>Email</h3>
+                <p>info@boutiquecolombiana.com</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-clock"></i>
+                <h3>Horario</h3>
+                <p>Lunes a Sábado: 9:00 AM - 8:00 PM<br>Domingos: 10:00 AM - 6:00 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="redes-sociales">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+        </div>
+        <p>&copy; 2023 Boutique Colombiana - Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+        // Cambiar color de fondo al hacer scroll entre secciones
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique Colombiana - Moda con Estilo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primario: #8B4513;
+            --color-secundario: #D2691E;
+            --color-terciario: #F4A460;
+            --color-fondo: #FFF8DC;
+            --color-texto: #3E2723;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            transition: background-color 0.5s ease;
+        }
+
+        header {
+            background-color: var(--color-primario);
+            color: white;
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        nav li {
+            margin: 0 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: var(--color-secundario);
+        }
+
+        section {
+            padding: 8rem 2rem 4rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1, h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-top: 2rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            border-bottom: 3px solid;
+            padding-bottom: 0.5rem;
+            width: 80%;
+        }
+
+        .contenedor-productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            width: 90%;
+            max-width: 1200px;
+            margin-top: 2rem;
+        }
+
+        .producto {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .producto:hover {
+            transform: translateY(-10px);
+        }
+
+        .producto img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .producto-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .producto h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .producto p {
+            margin-bottom: 1rem;
+            color: #555;
+            flex-grow: 1;
+        }
+
+        .precio {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: auto;
+        }
+
+        footer {
+            background-color: var(--color-primario);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .redes-sociales {
+            margin: 1rem 0;
+        }
+
+        .redes-sociales a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .redes-sociales a:hover {
+            color: var(--color-terciario);
+        }
+
+        /* Colores para cada sección */
+        #inicio {
+            background-color: #FFF8DC;
+        }
+
+        #inicio h1 {
+            color: var(--color-primario);
+        }
+
+        #mujeres {
+            background-color: #FFE4E1;
+        }
+
+        #mujeres h2 {
+            color: #C71585;
+            border-color: #C71585;
+        }
+
+        #mujeres .precio {
+            color: #C71585;
+        }
+
+        #hombres {
+            background-color: #E6E6FA;
+        }
+
+        #hombres h2 {
+            color: #4B0082;
+            border-color: #4B0082;
+        }
+
+        #hombres .precio {
+            color: #4B0082;
+        }
+
+        #accesorios {
+            background-color: #F0FFF0;
+        }
+
+        #accesorios h2 {
+            color: #228B22;
+            border-color: #228B22;
+        }
+
+        #accesorios .precio {
+            color: #228B22;
+        }
+
+        #ninos {
+            background-color: #FFFACD;
+        }
+
+        #ninos h2 {
+            color: #FF8C00;
+            border-color: #FF8C00;
+        }
+
+        #ninos .precio {
+            color: #FF8C00;
+        }
+
+        #contacto {
+            background-color: #F5F5F5;
+        }
+
+        #contacto h2 {
+            color: var(--color-primario);
+            border-color: var(--color-primario);
+        }
+
+        .info-contacto {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            width: 90%;
+            max-width: 1000px;
+            margin-top: 2rem;
+        }
+
+        .info-item {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .info-item i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--color-primario);
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-tshirt"></i>
+            <span>Boutique Colombiana</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#mujeres">Mujeres</a></li>
+                <li><a href="#hombres">Hombres</a></li>
+                <li><a href="#ninos">Niños</a></li>
+                <li><a href="#accesorios">Accesorios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio">
+        <h1>Boutique Colombiana</h1>
+        <p>Moda con estilo y tradición colombiana</p>
+        <div class="contenedor-productos">
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1485231183945-fffde7cb39a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Moda colombiana">
+                <div class="producto-info">
+                    <h3>Colección Especial</h3>
+                    <p>Descubre nuestra exclusiva colección inspirada en la rica cultura colombiana.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mujeres">
+        <h2>Moda para Mujer</h2>
+        <div class="contenedor-productos">
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Vestido floral">
+                <div class="producto-info">
+                    <h3>Vestido Floral</h3>
+                    <p>Elegante vestido con estampado floral, perfecto para cualquier ocasión.</p>
+                    <p class="precio">$89.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Blusa de encaje">
+                <div class="producto-info">
+                    <h3>Blusa de Encaje</h3>
+                    <p>Fina blusa con detalles en encaje, ideal para looks sofisticados.</p>
+                    <p class="precio">$65.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1583496661160-fb5886a13d77?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Falda midi">
+                <div class="producto-info">
+                    <h3>Falda Midi</h3>
+                    <p>Falda versátil de corte midi, disponible en varios colores.</p>
+                    <p class="precio">$72.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1582418702059-97ebafb35d09?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Jeans de diseño">
+                <div class="producto-info">
+                    <h3>Jeans de Diseño</h3>
+                    <p>Jeans con corte moderno y detalles únicos, máxima comodidad.</p>
+                    <p class="precio">$95.000 COP</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="hombres">
+        <h2>Moda para Hombre</h2>
+        <div class="contenedor-productos">
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Camisa formal">
+                <div class="producto-info">
+                    <h3>Camisa Formal</h3>
+                    <p>Camisa clásica de algodón, perfecta para ocasiones especiales.</p>
+                    <p class="precio">$78.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1621072156002-e2fccdc0b176?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Polo casual">
+                <div class="producto-info">
+                    <h3>Polo Casual</h3>
+                    <p>Polo de alta calidad, ideal para looks informales pero elegantes.</p>
+                    <p class="precio">$55.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Pantalón de vestir">
+                <div class="producto-info">
+                    <h3>Pantalón de Vestir</h3>
+                    <p>Pantalón clásico con corte moderno, disponible en varios colores.</p>
+                    <p class="precio">$120.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Chaqueta casual">
+                <div class="producto-info">
+                    <h3>Chaqueta Casual</h3>
+                    <p>Chaqueta versátil para completar tus outfits de temporada.</p>
+                    <p class="precio">$145.000 COP</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ninos">
+        <h2>Moda para Niños</h2>
+        <div class="contenedor-productos">
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Conjunto infantil">
+                <div class="producto-info">
+                    <h3>Conjunto Infantil</h3>
+                    <p>Divertido conjunto para niños, cómodo y con diseños coloridos.</p>
+                    <p class="precio">$45.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Vestido niña">
+                <div class="producto-info">
+                    <h3>Vestido para Niña</h3>
+                    <p>Hermoso vestido con detalles especiales para las más pequeñas.</p>
+                    <p class="precio">$52.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1581539250439-c96689b516dd?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Pijama infantil">
+                <div class="producto-info">
+                    <h3>Pijama Infantil</h3>
+                    <p>Pijama suave y cómoda con divertidos estampados.</p>
+                    <p class="precio">$38.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1584302179602-e4819bb92daa?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Abrigo infantil">
+                <div class="producto-info">
+                    <h3>Abrigo Infantil</h3>
+                    <p>Abrigo cálido y elegante para los días fríos.</p>
+                    <p class="precio">$85.000 COP</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="accesorios">
+        <h2>Accesorios</h2>
+        <div class="contenedor-productos">
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Bolso de mano">
+                <div class="producto-info">
+                    <h3>Bolso de Mano</h3>
+                    <p>Elegante bolso de mano, perfecto para complementar tu outfit.</p>
+                    <p class="precio">$75.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1506634572416-48cdfe530110?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Cinturón de cuero">
+                <div class="producto-info">
+                    <h3>Cinturón de Cuero</h3>
+                    <p>Cinturón genuino de cuero, disponible en varios colores.</p>
+                    <p class="precio">$42.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Gafas de sol">
+                <div class="producto-info">
+                    <h3>Gafas de Sol</h3>
+                    <p>Gafas de sol con protección UV y diseño moderno.</p>
+                    <p class="precio">$65.000 COP</p>
+                </div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1601612611385-1e51c6c315e6?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Bufanda de lana">
+                <div class="producto-info">
+                    <h3>Bufanda de Lana</h3>
+                    <p>Suave bufanda de lana, ideal para los días fríos.</p>
+                    <p class="precio">$35.000 COP</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <h2>Contacto</h2>
+        <div class="info-contacto">
+            <div class="info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Dirección</h3>
+                <p>Carrera 15 #88-64<br>Bogotá, Colombia</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-phone"></i>
+                <h3>Teléfono</h3>
+                <p>+57 1 345 6789</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-envelope"></i>
+                <h3>Email</h3>
+                <p>info@boutiquecolombiana.com</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-clock"></i>
+                <h3>Horario</h3>
+                <p>Lunes a Sábado: 9:00 AM - 8:00 PM<br>Domingos: 10:00 AM - 6:00 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="redes-sociales">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+        </div>
+        <p>&copy; 2023 Boutique Colombiana - Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+        // Cambiar color de fondo al hacer scroll entre secciones
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
